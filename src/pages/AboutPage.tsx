@@ -1,9 +1,8 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import site from "@/data/site.json";
 import aboutPageData from "@/data/aboutPage.json";
 import {
-  ChevronRight, ChevronDown, ArrowRight, PlayIcon, StarIcon, QuoteIcon,
+  ChevronRight, ArrowRight, PlayIcon,
   TargetIcon, EyeIcon, ShieldIcon, CheckCircle,
   FacebookIcon, TwitterIcon, InstagramIcon, YoutubeIcon,
   Icon, SectionLabel, YellowBtn, Newsletter, PageHero,
@@ -366,131 +365,6 @@ function StateCoordinators() {
   );
 }
 
-function Testimonials() {
-  const [active, setActive] = useState(0);
-  const items = site.testimonials;
-  const t = aboutPageData.testimonials;
-
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
-          {/* Featured testimonial */}
-          <div className="lg:col-span-2">
-            <SectionLabel text={t.sectionLabel}/>
-            <h2 className="text-4xl font-black text-[var(--green-dark)] mb-8 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-              {t.headingPrefix} <span className="text-[var(--green-mid)] italic">{t.headingItalic}</span><br/>{t.headingSuffix}
-            </h2>
-
-            <div className="bg-[#F7F7F3] rounded-3xl p-7">
-              <QuoteIcon className="w-10 h-10 text-[var(--yellow)] mb-4"/>
-              <p className="text-gray-600 text-sm leading-relaxed italic mb-6">"{items[active].text}"</p>
-              <div className="flex items-center gap-3">
-                <img src={items[active].img} alt={items[active].name} className="w-12 h-12 rounded-full object-cover"/>
-                <div>
-                  <div className="font-bold text-[var(--green-dark)] text-sm">{items[active].name}</div>
-                  <div className="text-xs text-gray-400">{items[active].role}</div>
-                  <div className="flex gap-0.5 mt-1 text-[var(--yellow)]">
-                    {[...Array(items[active].stars)].map((_, i) => <StarIcon key={i} className="w-3 h-3"/>)}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex gap-2 mt-5">
-              {items.map((_, i) => (
-                <button key={i} onClick={() => setActive(i)} className={`transition-all rounded-full ${i === active ? "w-8 h-3 bg-[var(--yellow)]" : "w-3 h-3 bg-gray-200 hover:bg-gray-300"}`}/>
-              ))}
-            </div>
-          </div>
-
-          {/* List */}
-          <div className="lg:col-span-3 grid grid-cols-1 gap-4">
-            {items.map((t, i) => (
-              <div
-                key={i}
-                onClick={() => setActive(i)}
-                className={`flex items-center gap-4 p-4 rounded-2xl cursor-pointer transition-all ${i === active ? "bg-[var(--green-mid)] shadow-lg" : "bg-[#F7F7F3] hover:bg-gray-100"}`}
-              >
-                <img src={t.img} alt={t.name} className="w-14 h-14 rounded-2xl object-cover flex-shrink-0"/>
-                <div className="flex-1 min-w-0">
-                  <div className={`font-bold text-sm ${i === active ? "text-white" : "text-[var(--green-dark)]"}`}>{t.name}</div>
-                  <div className={`text-xs mb-1 ${i === active ? "text-white/60" : "text-gray-400"}`}>{t.role}</div>
-                  <p className={`text-xs leading-relaxed line-clamp-2 ${i === active ? "text-white/70" : "text-gray-500"}`}>"{t.text}"</p>
-                </div>
-                <div className={`flex gap-0.5 flex-shrink-0 ${i === active ? "text-[var(--yellow)]" : "text-gray-300"}`}>
-                  {[...Array(5)].map((_, j) => <StarIcon key={j} className="w-3 h-3"/>)}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
-  const faq = aboutPageData.faq;
-
-  return (
-    <section className="py-20 bg-[#F7F7F3]">
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
-        {/* Left image */}
-        <div className="relative rounded-3xl overflow-hidden h-[460px]">
-          <img
-            src={faq.image}
-            alt="Community learning"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--green-dark)]/60 to-transparent flex items-end p-7">
-            <div>
-              <div className="text-[var(--yellow)] text-xs font-bold tracking-widest uppercase mb-2">{faq.imageLabelText}</div>
-              <p className="text-white font-bold text-lg leading-snug max-w-xs">{faq.imageCaption}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Right accordion */}
-        <div>
-          <SectionLabel text={faq.sectionLabel}/>
-          <h2 className="text-4xl font-black text-[var(--green-dark)] mb-8 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-            {faq.headingLine1}<br/>{faq.headingLine2Prefix} <span className="text-[var(--green-mid)] italic">{faq.headingItalic}</span><br/>{faq.headingLine3}
-          </h2>
-
-          <div className="space-y-3">
-            {faq.items.map((item, i) => (
-              <div
-                key={i}
-                className={`rounded-2xl border-2 overflow-hidden transition-all ${open === i ? "border-[var(--yellow)]" : "border-gray-100 bg-white"}`}
-              >
-                <button
-                  onClick={() => setOpen(open === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-3 p-5 text-left"
-                >
-                  <span className={`font-semibold text-sm leading-snug ${open === i ? "text-[var(--green-dark)]" : "text-gray-600"}`}>
-                    {item.q}
-                  </span>
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${open === i ? "bg-[var(--yellow)]" : "bg-gray-100"}`}>
-                    <ChevronDown className={`w-4 h-4 transition-transform ${open === i ? "rotate-180 text-[var(--green-dark)]" : "text-gray-500"}`}/>
-                  </div>
-                </button>
-                {open === i && (
-                  <div className="px-5 pb-5">
-                    <div className="h-px bg-[var(--yellow)]/30 mb-4"/>
-                    <p className="text-sm text-gray-500 leading-relaxed">{item.a}</p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function AboutPage() {
@@ -508,8 +382,6 @@ export default function AboutPage() {
       <TouchingLives/>
       <BoardMembers/>
       <StateCoordinators/>
-      <Testimonials/>
-      <FAQ/>
       <Newsletter/>
     </>
   );

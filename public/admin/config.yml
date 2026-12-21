@@ -563,36 +563,6 @@ collections:
                   - { label: "Instagram URL", name: "instagram", widget: "string", required: false, hint: "Leave blank to hide the Instagram icon for this person." }
                   - { label: "YouTube URL", name: "youtube", widget: "string", required: false, hint: "Leave blank to hide the YouTube icon for this person." }
 
-          - label: "Testimonials Section (About page only)"
-            name: "testimonials"
-            widget: "object"
-            hint: "Only the heading text below belongs to this page. The testimonial quotes, names, roles, photos and star ratings are shared with other places they may appear, so they're edited once under Website Content → Homepage Content → 'Testimonials'."
-            fields:
-              - { label: "Small Section Label", name: "sectionLabel", widget: "string" }
-              - { label: "Heading — Prefix", name: "headingPrefix", widget: "string" }
-              - { label: "Heading — Italic Word", name: "headingItalic", widget: "string" }
-              - { label: "Heading — Suffix", name: "headingSuffix", widget: "string" }
-
-          - label: "FAQ Section"
-            name: "faq"
-            widget: "object"
-            fields:
-              - { label: "Small Section Label", name: "sectionLabel", widget: "string" }
-              - { label: "Heading — Line 1", name: "headingLine1", widget: "string" }
-              - { label: "Heading — Line 2 Prefix", name: "headingLine2Prefix", widget: "string" }
-              - { label: "Heading — Italic Word", name: "headingItalic", widget: "string" }
-              - { label: "Heading — Line 3", name: "headingLine3", widget: "string" }
-              - { label: "Left-side Photo", name: "image", widget: "image" }
-              - { label: 'Photo Overlay — Small Label ("Get Answers")', name: "imageLabelText", widget: "string" }
-              - { label: "Photo Overlay — Caption", name: "imageCaption", widget: "string" }
-              - label: "Questions"
-                name: "items"
-                widget: "list"
-                summary: "{{fields.q}}"
-                fields:
-                  - { label: "Question", name: "q", widget: "string" }
-                  - { label: "Answer", name: "a", widget: "text" }
-
       - file: "src/data/contactPage.json"
         label: "Contact Us Page"
         name: "contactPage"
@@ -663,6 +633,26 @@ collections:
             hint: 'Advanced: paste a new "embed" link from openstreetmap.org (Share → Embed) to move the pin. Leave as-is if unsure.'
             fields:
               - { label: "Map Embed URL", name: "embedUrl", widget: "string" }
+
+          - label: "FAQ Section"
+            name: "faq"
+            widget: "object"
+            fields:
+              - { label: "Small Section Label", name: "sectionLabel", widget: "string" }
+              - { label: "Heading — Line 1", name: "headingLine1", widget: "string" }
+              - { label: "Heading — Line 2 Prefix", name: "headingLine2Prefix", widget: "string" }
+              - { label: "Heading — Italic Word", name: "headingItalic", widget: "string" }
+              - { label: "Heading — Line 3", name: "headingLine3", widget: "string" }
+              - { label: "Left-side Photo", name: "image", widget: "image" }
+              - { label: 'Photo Overlay — Small Label ("Get Answers")', name: "imageLabelText", widget: "string" }
+              - { label: "Photo Overlay — Caption", name: "imageCaption", widget: "string" }
+              - label: "Questions"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: "Question", name: "q", widget: "string" }
+                  - { label: "Answer", name: "a", widget: "text" }
 
       - file: "src/data/gallery.json"
         label: "Gallery Page"

@@ -8,7 +8,70 @@ import {
   submitToNetlify,
   Honeypot,
   FormErrorNote,
+  SectionLabel,
+  ChevronDown,
 } from "@/components/shared"
+
+function FAQ() {
+  const [open, setOpen] = useState<number | null>(0)
+  const faq = data.faq
+
+  return (
+    <section className="py-20 bg-[#F7F7F3]">
+      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
+        {/* Left image */}
+        <div className="relative rounded-3xl overflow-hidden h-[460px]">
+          <img
+            src={faq.image}
+            alt="Community learning"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--green-dark)]/60 to-transparent flex items-end p-7">
+            <div>
+              <div className="text-[var(--yellow)] text-xs font-bold tracking-widest uppercase mb-2">{faq.imageLabelText}</div>
+              <p className="text-white font-bold text-lg leading-snug max-w-xs">{faq.imageCaption}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right accordion */}
+        <div>
+          <SectionLabel text={faq.sectionLabel}/>
+          <h2 className="text-4xl font-black text-[var(--green-dark)] mb-8 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+            {faq.headingLine1}<br/>{faq.headingLine2Prefix} <span className="text-[var(--green-mid)] italic">{faq.headingItalic}</span><br/>{faq.headingLine3}
+          </h2>
+
+          <div className="space-y-3">
+            {faq.items.map((item, i) => (
+              <div
+                key={i}
+                className={`rounded-2xl border-2 overflow-hidden transition-all ${open === i ? "border-[var(--yellow)]" : "border-gray-100 bg-white"}`}
+              >
+                <button
+                  onClick={() => setOpen(open === i ? null : i)}
+                  className="w-full flex items-center justify-between gap-3 p-5 text-left"
+                >
+                  <span className={`font-semibold text-sm leading-snug ${open === i ? "text-[var(--green-dark)]" : "text-gray-600"}`}>
+                    {item.q}
+                  </span>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${open === i ? "bg-[var(--yellow)]" : "bg-gray-100"}`}>
+                    <ChevronDown className={`w-4 h-4 transition-transform ${open === i ? "rotate-180 text-[var(--green-dark)]" : "text-gray-500"}`}/>
+                  </div>
+                </button>
+                {open === i && (
+                  <div className="px-5 pb-5">
+                    <div className="h-px bg-[var(--yellow)]/30 mb-4"/>
+                    <p className="text-sm text-gray-500 leading-relaxed whitespace-pre-line">{item.a}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export default function ContactPage() {
   const [params] = useSearchParams()
@@ -292,6 +355,7 @@ export default function ContactPage() {
           className="w-full h-80 rounded-2xl border border-gray-200"
         />
       </section>
+      <FAQ />
       <Newsletter />
     </>
   )
