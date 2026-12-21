@@ -1,52 +1,9 @@
 {
-  "contact": {
-    "youtube": "#",
-    "facebook": "https://web.facebook.com/owlacdi",
-    "hoursSaturday": "Sat: 10:00AM – 4:00PM",
-    "phone": "(+234) 0808 065 5923",
-    "instagram": "https://www.instagram.com/ocha.worthlacdi?stkn=MXdubGFwejlkNGlkYg==",
-    "twitter": "https://x.com/ochaworthlacdi?s=11",
-    "topBarAddress": "Jos, Plateau State, Nigeria",
-    "hoursWeekday": "Mon – Fri: 9:00AM – 6:00PM",
-    "footerAddress": "No. B5 Emerald Royal Plaza Zaramaganda-Rayfield Road Jos, Plateau State, Nigeria",
-    "email": "ochaworthlacdi@gmail.com"
-  },
-  "journey": {
-    "sectionLabel": "What We Offer",
-    "headingPrefix": "Our Journey Of",
-    "headingItalic": "Compassion",
-    "readMoreButtonText": "Read More"
-  },
-  "blog": [
-    {
-      "category": "Education",
-      "date": "Jan 15, 2026",
-      "title": "The Real Measure Of Your Wealth Is How Much You'd Be Worth If You Lost All Your Money",
-      "img": "/images/uploads/500018f1-6f50-40f9-ad5a-9e75b5cf0201.jpg"
-    },
-    {
-      "category": "Health",
-      "date": "Feb 02, 2026",
-      "title": "Thousands Of Candles Can Be Lit From A Single Candle And Life Will Never Become Shorter",
-      "img": "/images/uploads/img_1356.jpg"
-    },
-    {
-      "category": "Community",
-      "date": "Mar 10, 2026",
-      "title": "No Act Of Kindness No Matter How Small Is Ever Wasted In Our World",
-      "img": "/images/uploads/img_1367.jpg"
-    }
-  ],
-  "blogSection": {
-    "sectionLabel": "News & Blog",
-    "headingPrefix": "Our Latest News",
-    "headingItalic": "& Blogs",
-    "filterTabs": [
-      "Latest",
-      "Popular",
-      "Featured"
-    ],
-    "readMoreButtonText": "Read More"
+  "theme": {
+    "primaryDark": "#b8317e",
+    "primaryMid": "#50285a",
+    "accent": "#e68c32",
+    "accentDark": "#D4A820"
   },
   "nav": {
     "homeLabel": "Home",
@@ -57,34 +14,6 @@
     "contactLabel": "Contact",
     "donateButtonText": "Donate Now",
     "blogLabel": "Blog"
-  },
-  "touchingLives": {
-    "cards": [
-      {
-        "icon": "heart",
-        "title": "Giving Love & Joy",
-        "desc": "Spreading compassion through every act of giving."
-      },
-      {
-        "icon": "hand",
-        "title": "Secure Volunteering",
-        "desc": "Safe, structured opportunities to make a real difference."
-      },
-      {
-        "icon": "globe",
-        "title": "Donate Online",
-        "desc": "Secure, instant donations that reach those in need fast."
-      }
-    ],
-    "watchStoryButtonText": "Watch Story",
-    "paragraph": "Every project we undertake is a testament to the power of collective compassion and sustainable change.",
-    "headingLine2Prefix": "Building A",
-    "sectionLabel": "Our Mission",
-    "headingHighlight": "Better",
-    "bgImage": "/images/uploads/830ce53f-d40e-4c7b-af26-f2be09f90fa3.jpg",
-    "headingLine1": "Touching Lives,",
-    "ourWorkButtonText": "Our Work",
-    "headingLine3": "Tomorrow"
   },
   "org": {
     "footerBlurb": "Ochaworth leadership and community development initiative, a youth-led, community-based social justice and equal rights movement committed to advancing equity, health, and human dignity in Nigeria.",
@@ -97,6 +26,200 @@
     "missionLine3": "Of Prosperity.",
     "missionAttribution": "— Ochaworth Foundation Mission Statement"
   },
+  "contact": {
+    "youtube": "#",
+    "facebook": "https://web.facebook.com/owlacdi",
+    "hoursSaturday": "Sat: 10:00AM – 4:00PM",
+    "phone": "(+234) 0808 065 5923",
+    "instagram": "https://www.instagram.com/ocha.worthlacdi?stkn=MXdubGFwejlkNGlkYg==",
+    "twitter": "https://x.com/ochaworthlacdi?s=11",
+    "topBarAddress": "Jos, Plateau State, Nigeria",
+    "hoursWeekday": "Mon – Fri: 9:00AM – 6:00PM",
+    "footerAddress": "No. B5 Emerald Royal Plaza Zaramaganda-Rayfield Road Jos, Plateau State, Nigeria",
+    "email": "ochaworthlacdi@gmail.com"
+  },
+  "hero": {
+    "slides": [
+      {
+        "image": "/images/uploads/breast-cancer-awareness-dc1432e81cf4.webp",
+        "label": "Ochaworth",
+        "line1": "Donate Today,",
+        "highlight": "Transform",
+        "italic": "Lives",
+        "line3": "Forever!",
+        "sub": "Join our mission to promote and protect the rights of women and girls through advocacy, empowerment, mentoring, and leadership development, working to eliminate gender-based violence."
+      },
+      {
+        "image": "/images/uploads/img_1360.jpg",
+        "label": "Pad A Girl",
+        "line1": "Together For A",
+        "highlight": "Period",
+        "italic": "Friendly",
+        "line3": "World!",
+        "sub": "Because of your generosity, hundreds of girls across 4 states in Nigeria received sanitary pads, menstrual health education, and the reassurance that their dreams should never be interrupted by period poverty."
+      },
+      {
+        "image": "/images/uploads/img_1376.jpg",
+        "label": "World Cancer Day Walk",
+        "line1": "United",
+        "highlight": "By",
+        "italic": "Unique",
+        "line3": "WCD!",
+        "sub": "Cancer affects millions of lives, but early awareness, prevention, and actions can save lives. This is more than a walk, it’s a movement of love and solidarity with cancer survivors, caregivers, and advocates."
+      }
+    ],
+    "stats": [
+      {
+        "value": "100+",
+        "label": "Community Members"
+      },
+      {
+        "value": "7+",
+        "label": "Year Organization"
+      }
+    ],
+    "donateButtonText": "Donate Now",
+    "learnMoreButtonText": "Learn More"
+  },
+  "volunteerCards": {
+    "actionImage": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg",
+    "actionCaption": "Together We End Sexual & GBV",
+    "stats": [
+      {
+        "value": "500+",
+        "label": "Donations Made"
+      },
+      {
+        "value": "100+",
+        "label": "Active Volunteers"
+      },
+      {
+        "value": "5+",
+        "label": "States Reached"
+      },
+      {
+        "value": "₦1,000,000+",
+        "label": "Funds Raised"
+      }
+    ],
+    "card1": {
+      "heading": "Become a Volunteer/Member",
+      "paragraph": "Join our team or any of our growing network/chapters in Nigeria",
+      "buttonText": "Join Us"
+    },
+    "card2": {
+      "heading": "Ready To Change The World?",
+      "paragraph": "Your support fuels projects that rehabilitates and reintegrate survivors of Gender Based Violence (GBV), feed widows & orphans, educate the less privileged, Pad a Girl child, Create Cancer awareness and heal communities across the Nation.",
+      "buttonText": "Get Started"
+    },
+    "inActionLabel": "In Action"
+  },
+  "about": {
+    "badgeNumber": "5+",
+    "paragraph": "Ochaworth Leadership and Community Development Initiative (CAC/RN: 7290687) is a registered non-governmental organization and network of impactful, youth-led, women’s rights advocates. We are committed to promoting equality and social justice by equipping women and girls to recognize their worth, live it boldly, and birth the “more” within them.",
+    "sectionLabel": "About Our Organization",
+    "ourImpactButtonText": "Our Impact",
+    "badgeLabel": "Years Of Impact",
+    "headingHighlight": "Charity",
+    "headingSuffix": "Organization",
+    "headingPrefix": "A Trusted Non-Profit",
+    "learnMoreButtonText": "Learn More",
+    "images": {
+      "main": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg",
+      "top": "/images/uploads/830ce53f-d40e-4c7b-af26-f2be09f90fa3.jpg",
+      "bottom": "/images/uploads/73253843-9ecd-4b69-b886-41a01c06703c.jpg"
+    },
+    "features": [
+      {
+        "icon": "heart",
+        "title": "Genuine Helping",
+        "desc": "We ensure every donation reaches those who need it most with full transparency."
+      },
+      {
+        "icon": "globe",
+        "title": "Community Building",
+        "desc": "Fostering self-reliant communities through skill development and empowerment."
+      },
+      {
+        "icon": "hand",
+        "title": "Support Worldwide",
+        "desc": "Our reach spans 40+ countries, creating impact where it matters most."
+      }
+    ]
+  },
+  "services": [
+    {
+      "icon": "child",
+      "title": "Empower Women & Girls",
+      "desc": "We equip women and girls to lead, make informed decisions, and claim their rights through our leadership boothcamps, right educstion workshop, life skill training, and the feminist fronteir podcast."
+    },
+    {
+      "icon": "child",
+      "title": "Stomp Out Cancer Initiative",
+      "desc": "We sensitize the populace on cancer prevention and early detection through our community health outreaches, cancer education, screening linkages, teach self exams, family history drives, free screening and cancer walk."
+    },
+    {
+      "icon": "house",
+      "title": "Save Spaces and Access Project",
+      "desc": "We provide menstrual health education and pad distribution drives, save space hubs for counselling and skills training though pad a girl school outreaches and partner with clinics for sexual and reproductive health right referrals."
+    },
+    {
+      "icon": "house",
+      "title": "Widows and Orphans Dignity Iniative",
+      "desc": "We provide legal protect, ecomonic independence for widows and orphans through \"Know the law\" clinic for inheritance rights, widow corporatives for income generaiton, school support for orphans, and town meetings with traditional leaders."
+    },
+    {
+      "icon": "child",
+      "title": "SafeHer: End Gender-Based Violence",
+      "desc": "Prevent, respond to, and advocate against all forms of violence against women and girls though our holistic action such as referral pathways, Medical/legal/psychological services, emergency safe space partnerships, community sensitization on GBV laws, skills training, start up kit for survivors to rebuild financial independence, annual 16 days activism campaigns, GBV reporting to track trends and inform policy."
+    }
+  ],
+  "journey": {
+    "sectionLabel": "What We Offer",
+    "headingPrefix": "Our Journey Of",
+    "headingItalic": "Compassion",
+    "readMoreButtonText": "Read More"
+  },
+  "ticker": [
+    "Education",
+    "Breast Cancer",
+    "Donation",
+    "Volunteer",
+    "Community",
+    "Pad A Girl",
+    "Child Care",
+    "Food Relief"
+  ],
+  "projects": [
+    {
+      "title": "Her Worth, Her Rights Program",
+      "location": "Plateau, Nigeria",
+      "raised": 12500,
+      "goal": 20000,
+      "img": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg"
+    },
+    {
+      "title": "Stomp Out BREAST Cancer Initiative",
+      "location": "Plateau, Nigeria",
+      "raised": 8200,
+      "goal": 15000,
+      "img": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg"
+    },
+    {
+      "title": "Green Voices for Change",
+      "location": "Plateau, Nigeria",
+      "raised": 5103,
+      "goal": 10000,
+      "img": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg"
+    },
+    {
+      "title": "Stomp Out BREAST Cancer Initiative",
+      "location": "Plateau, Nigeria",
+      "raised": 5100,
+      "goal": 10000,
+      "img": "/images/uploads/dd03bc28-2a05-4f7a-969e-f071fd4a1e31.jpg"
+    }
+  ],
   "featuredProjects": {
     "goalLabel": "Goal:",
     "bottomParagraph": "We Are Pursuing 80+ Additional Goals In Support Of Transparency",
@@ -109,11 +232,24 @@
     "viewAllButtonText": "View All Projects",
     "raisedLabel": "Raised:"
   },
-  "theme": {
-    "primaryDark": "#b8317e",
-    "primaryMid": "#50285a",
-    "accent": "#e68c32",
-    "accentDark": "#D4A820"
+  "community": {
+    "donorsCount": "15k+",
+    "donorsLabel": "Happy Donors",
+    "partners": [
+      "UNICEF",
+      "WHO",
+      "UNHCR",
+      "WFP",
+      "Save The Children",
+      "OXFAM"
+    ],
+    "paragraph": "Become part of a global movement. Whether you donate, volunteer, or spread the word, every action counts.",
+    "sectionLabel": "Join Our Network",
+    "headingHighlight": "Community",
+    "trustedPartnersLabel": "Trusted Partners",
+    "headingPrefix": "Join Our",
+    "learnMoreButtonText": "Learn More",
+    "getInvolvedButtonText": "Get Involved"
   },
   "volunteers": [
     {
@@ -145,24 +281,140 @@
       "twitter": ""
     }
   ],
-  "community": {
-    "donorsCount": "15k+",
-    "donorsLabel": "Happy Donors",
-    "partners": [
-      "UNICEF",
-      "WHO",
-      "UNHCR",
-      "WFP",
-      "Save The Children",
-      "OXFAM"
+  "volunteersSection": {
+    "homeSectionLabel": "Our Team",
+    "headingPrefix": "Meet Our",
+    "headingItalic": "Volunteers",
+    "badgeText": "VOLUNTEER"
+  },
+  "touchingLives": {
+    "cards": [
+      {
+        "icon": "heart",
+        "title": "Giving Love & Joy",
+        "desc": "Spreading compassion through every act of giving."
+      },
+      {
+        "icon": "hand",
+        "title": "Secure Volunteering",
+        "desc": "Safe, structured opportunities to make a real difference."
+      },
+      {
+        "icon": "globe",
+        "title": "Donate Online",
+        "desc": "Secure, instant donations that reach those in need fast."
+      }
     ],
-    "paragraph": "Become part of a global movement. Whether you donate, volunteer, or spread the word, every action counts.",
-    "sectionLabel": "Join Our Network",
-    "headingHighlight": "Community",
-    "trustedPartnersLabel": "Trusted Partners",
-    "headingPrefix": "Join Our",
-    "learnMoreButtonText": "Learn More",
-    "getInvolvedButtonText": "Get Involved"
+    "watchStoryButtonText": "Watch Story",
+    "paragraph": "Every project we undertake is a testament to the power of collective compassion and sustainable change.",
+    "headingLine2Prefix": "Building A",
+    "sectionLabel": "Our Mission",
+    "headingHighlight": "Better",
+    "bgImage": "/images/uploads/830ce53f-d40e-4c7b-af26-f2be09f90fa3.jpg",
+    "headingLine1": "Touching Lives,",
+    "ourWorkButtonText": "Our Work",
+    "headingLine3": "Tomorrow"
+  },
+  "donation": {
+    "paymentUrl": "https://paystack.shop/pay/4cb1wajbea",
+    "causes": [
+      "Food Distribution",
+      "Child Education",
+      "Medical Support",
+      "Poverty Reduction"
+    ],
+    "customAmountPlaceholder": "Custom amount",
+    "paragraph": "Your generosity directly funds education, healthcare, and food relief for families in need.",
+    "donationsCount": "3.8k+",
+    "headingLine2Prefix": "One",
+    "secureCaption": "Secure & encrypted donation",
+    "sectionLabel": "Make A Donation",
+    "lastNamePlaceholder": "Last Name",
+    "headingHighlight": "Donation",
+    "donateButtonSuffix": "Now",
+    "thankYouMessage": "Thank you! We've received your donation details and will be in touch shortly to complete it.",
+    "donationsLabel": "Donations",
+    "donateButtonPrefix": "Donate",
+    "headingSuffix": "At A Time.",
+    "selectCauseDefault": "Select a cause",
+    "thankYouButtonText": "Thank You!",
+    "bgImage": "/images/uploads/73253843-9ecd-4b69-b886-41a01c06703c.jpg",
+    "emailPlaceholder": "Email Address",
+    "firstNamePlaceholder": "First Name",
+    "totalRaisedLabel": "Total Funds Raised",
+    "headingLine1": "Making A Difference,",
+    "amountLabel": "Donation Amount",
+    "totalRaised": "₦2B+",
+    "presetAmounts": [
+      "10",
+      "25",
+      "50",
+      "100",
+      "250"
+    ]
+  },
+  "testimonials": [
+    {
+      "name": "Yakubu Jame",
+      "role": "Donor",
+      "stars": 5,
+      "img": "/images/uploads/_-33-.jpeg",
+      "text": "This organization has transformed my perspective on giving. The transparency and genuine impact they create is unlike any other organization I have supported."
+    },
+    {
+      "name": "Mary James",
+      "role": "Volunteer",
+      "stars": 5,
+      "img": "/images/uploads/professional-photo-done-by-ai.jpeg",
+      "text": "Volunteering here was a life-changing experience. Every project is thoughtfully planned and the local impact is deeply meaningful and lasting."
+    },
+    {
+      "name": "Nan Mark",
+      "role": "Community Partner",
+      "stars": 5,
+      "img": "/images/uploads/inspiration-for-your-photoshoots.jpeg",
+      "text": "As a community partner, the support has been extraordinary. They listen, they adapt, and they deliver results that truly uplift our people."
+    }
+  ],
+  "testimonialsSection": {
+    "sectionLabel": "Testimonials",
+    "headingPrefix": "What Our",
+    "headingItalic": "Community",
+    "headingSuffix": "Is Saying!"
+  },
+  "events": [
+    {
+      "month": "OCT",
+      "day": "1",
+      "title": "Breast Cancer Awareness",
+      "location": "Jos, Plateau State, Nigeria",
+      "time": "9:00 AM - 5:00 PM"
+    },
+    {
+      "month": "OCT",
+      "day": "1",
+      "title": "Breast Cancer Awareness",
+      "location": "Jos, Plateau State, Nigeria",
+      "time": "10:00 AM - 4:00 PM"
+    },
+    {
+      "month": "Oct",
+      "day": "1",
+      "title": "Breast Cancer Awareness",
+      "location": "Jos, Plateau State, Nigeria",
+      "time": "8:00 AM - 6:00 PM"
+    }
+  ],
+  "eventsPanel": {
+    "registerButtonText": "Register",
+    "date": "Oct 1, 2026",
+    "sectionLabel": "Upcoming Events",
+    "desc": "This October, we’re dedicating the entire month to raising awareness about breast cancer. We invite you to join and support us as we educate, inspire, and encourage early detection. Together, we can spread hope, save lives, and make a meaningful difference.",
+    "headingItalic": "Upcoming Events",
+    "title": "Breast Cancer Awareness",
+    "viewAllButtonText": "View All Events",
+    "image": "/images/uploads/830ce53f-d40e-4c7b-af26-f2be09f90fa3.jpg",
+    "headingLine1": "Join Our Latest"
   },
   "worldMap": {
     "intro": "Our projects span 6 continents, touching lives in 40+ countries across the developing world.",
@@ -228,263 +480,16 @@
       }
     ]
   },
-  "ticker": [
-    "Education",
-    "Breast Cancer",
-    "Donation",
-    "Volunteer",
-    "Community",
-    "Pad A Girl",
-    "Child Care",
-    "Food Relief"
-  ],
-  "eventsPanel": {
-    "registerButtonText": "Register",
-    "date": "Oct 1, 2026",
-    "sectionLabel": "Upcoming Events",
-    "desc": "This October, we’re dedicating the entire month to raising awareness about breast cancer. We invite you to join and support us as we educate, inspire, and encourage early detection. Together, we can spread hope, save lives, and make a meaningful difference.",
-    "headingItalic": "Upcoming Events",
-    "title": "Breast Cancer Awareness",
-    "viewAllButtonText": "View All Events",
-    "image": "/images/uploads/830ce53f-d40e-4c7b-af26-f2be09f90fa3.jpg",
-    "headingLine1": "Join Our Latest"
-  },
-  "about": {
-    "badgeNumber": "5+",
-    "paragraph": "Ochaworth Leadership and Community Development Initiative (CAC/RN: 7290687) is a registered non-governmental organization and network of impactful, youth-led, women’s rights advocates. We are committed to promoting equality and social justice by equipping women and girls to recognize their worth, live it boldly, and birth the “more” within them.",
-    "sectionLabel": "About Our Organization",
-    "ourImpactButtonText": "Our Impact",
-    "badgeLabel": "Years Of Impact",
-    "headingHighlight": "Charity",
-    "headingSuffix": "Organization",
-    "headingPrefix": "A Trusted Non-Profit",
-    "learnMoreButtonText": "Learn More",
-    "images": {
-      "main": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg",
-      "top": "/images/uploads/830ce53f-d40e-4c7b-af26-f2be09f90fa3.jpg",
-      "bottom": "/images/uploads/73253843-9ecd-4b69-b886-41a01c06703c.jpg"
-    },
-    "features": [
-      {
-        "icon": "heart",
-        "title": "Genuine Helping",
-        "desc": "We ensure every donation reaches those who need it most with full transparency."
-      },
-      {
-        "icon": "globe",
-        "title": "Community Building",
-        "desc": "Fostering self-reliant communities through skill development and empowerment."
-      },
-      {
-        "icon": "hand",
-        "title": "Support Worldwide",
-        "desc": "Our reach spans 40+ countries, creating impact where it matters most."
-      }
-    ]
-  },
-  "testimonialsSection": {
-    "sectionLabel": "Testimonials",
-    "headingPrefix": "What Our",
-    "headingItalic": "Community",
-    "headingSuffix": "Is Saying!"
-  },
-  "donation": {
-    "causes": [
-      "Food Distribution",
-      "Child Education",
-      "Medical Support",
-      "Poverty Reduction"
+  "blogSection": {
+    "sectionLabel": "News & Blog",
+    "headingPrefix": "Our Latest News",
+    "headingItalic": "& Blogs",
+    "filterTabs": [
+      "Latest",
+      "Popular",
+      "Featured"
     ],
-    "customAmountPlaceholder": "Custom amount",
-    "paragraph": "Your generosity directly funds education, healthcare, and food relief for families in need.",
-    "donationsCount": "3.8k+",
-    "headingLine2Prefix": "One",
-    "secureCaption": "Secure & encrypted donation",
-    "sectionLabel": "Make A Donation",
-    "lastNamePlaceholder": "Last Name",
-    "headingHighlight": "Donation",
-    "donateButtonSuffix": "Now",
-    "thankYouMessage": "Thank you! We've received your donation details and will be in touch shortly to complete it.",
-    "donationsLabel": "Donations",
-    "donateButtonPrefix": "Donate",
-    "headingSuffix": "At A Time.",
-    "selectCauseDefault": "Select a cause",
-    "thankYouButtonText": "Thank You!",
-    "bgImage": "/images/uploads/73253843-9ecd-4b69-b886-41a01c06703c.jpg",
-    "emailPlaceholder": "Email Address",
-    "firstNamePlaceholder": "First Name",
-    "totalRaisedLabel": "Total Funds Raised",
-    "headingLine1": "Making A Difference,",
-    "amountLabel": "Donation Amount",
-    "totalRaised": "₦2B+",
-    "presetAmounts": [
-      "10",
-      "25",
-      "50",
-      "100",
-      "250"
-    ],
-    "paymentUrl": "https://paystack.shop/pay/4cb1wajbea"
-  },
-  "testimonials": [
-    {
-      "name": "Yakubu Jame",
-      "role": "Donor",
-      "stars": 5,
-      "img": "/images/uploads/_-33-.jpeg",
-      "text": "This organization has transformed my perspective on giving. The transparency and genuine impact they create is unlike any other organization I have supported."
-    },
-    {
-      "name": "Mary James",
-      "role": "Volunteer",
-      "stars": 5,
-      "img": "/images/uploads/professional-photo-done-by-ai.jpeg",
-      "text": "Volunteering here was a life-changing experience. Every project is thoughtfully planned and the local impact is deeply meaningful and lasting."
-    },
-    {
-      "name": "Nan Mark",
-      "role": "Community Partner",
-      "stars": 5,
-      "img": "/images/uploads/inspiration-for-your-photoshoots.jpeg",
-      "text": "As a community partner, the support has been extraordinary. They listen, they adapt, and they deliver results that truly uplift our people."
-    }
-  ],
-  "newsletter": {
-    "headingPrefix": "Subscribe To Our",
-    "headingHighlight": "Newsletter",
-    "paragraph": "Stay updated with our latest projects, events, and impact stories from around the world.",
-    "placeholder": "Enter your email address",
-    "buttonText": "Subscribe Now",
-    "subscribedButtonText": "Subscribed!"
-  },
-  "events": [
-    {
-      "month": "OCT",
-      "day": "1",
-      "title": "Breast Cancer Awareness",
-      "location": "Jos, Plateau State, Nigeria",
-      "time": "9:00 AM - 5:00 PM"
-    },
-    {
-      "month": "OCT",
-      "day": "1",
-      "title": "Breast Cancer Awareness",
-      "location": "Jos, Plateau State, Nigeria",
-      "time": "10:00 AM - 4:00 PM"
-    },
-    {
-      "month": "Oct",
-      "day": "1",
-      "title": "Breast Cancer Awareness",
-      "location": "Jos, Plateau State, Nigeria",
-      "time": "8:00 AM - 6:00 PM"
-    }
-  ],
-  "volunteerCards": {
-    "actionImage": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg",
-    "actionCaption": "Together We End Sexual & GBV",
-    "stats": [
-      {
-        "value": "500+",
-        "label": "Donations Made"
-      },
-      {
-        "value": "100+",
-        "label": "Active Volunteers"
-      },
-      {
-        "value": "5+",
-        "label": "States Reached"
-      },
-      {
-        "value": "₦1,000,000+",
-        "label": "Funds Raised"
-      }
-    ],
-    "card1": {
-      "heading": "Become a Volunteer/Member",
-      "paragraph": "Join our team or any of our growing network/chapters in Nigeria",
-      "buttonText": "Join Us"
-    },
-    "card2": {
-      "heading": "Ready To Change The World?",
-      "paragraph": "Your support fuels projects that rehabilitates and reintegrate survivors of Gender Based Violence (GBV), feed widows & orphans, educate the less privileged, Pad a Girl child, Create Cancer awareness and heal communities across the Nation.",
-      "buttonText": "Get Started"
-    },
-    "inActionLabel": "In Action"
-  },
-  "projects": [
-    {
-      "title": "Her Worth, Her Rights Program",
-      "location": "Plateau, Nigeria",
-      "raised": 12500,
-      "goal": 20000,
-      "img": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg"
-    },
-    {
-      "title": "Stomp Out BREAST Cancer Initiative",
-      "location": "Plateau, Nigeria",
-      "raised": 8200,
-      "goal": 15000,
-      "img": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg"
-    },
-    {
-      "title": "Green Voices for Change",
-      "location": "Plateau, Nigeria",
-      "raised": 5103,
-      "goal": 10000,
-      "img": "/images/uploads/8c48fdaa-20f6-4f21-b504-2dd9983a466f.jpg"
-    },
-    {
-      "title": "Stomp Out BREAST Cancer Initiative",
-      "location": "Plateau, Nigeria",
-      "raised": 5100,
-      "goal": 10000,
-      "img": "/images/uploads/dd03bc28-2a05-4f7a-969e-f071fd4a1e31.jpg"
-    }
-  ],
-  "hero": {
-    "slides": [
-      {
-        "image": "/images/uploads/breast-cancer-awareness-dc1432e81cf4.webp",
-        "label": "Ochaworth",
-        "line1": "Donate Today,",
-        "highlight": "Transform",
-        "italic": "Lives",
-        "line3": "Forever!",
-        "sub": "Join our mission to promote and protect the rights of women and girls through advocacy, empowerment, mentoring, and leadership development, working to eliminate gender-based violence."
-      },
-      {
-        "image": "/images/uploads/img_1360.jpg",
-        "label": "Pad A Girl",
-        "line1": "Together For A",
-        "highlight": "Period",
-        "italic": "Friendly",
-        "line3": "World!",
-        "sub": "Because of your generosity, hundreds of girls across 4 states in Nigeria received sanitary pads, menstrual health education, and the reassurance that their dreams should never be interrupted by period poverty."
-      },
-      {
-        "image": "/images/uploads/img_1376.jpg",
-        "label": "World Cancer Day Walk",
-        "line1": "United",
-        "highlight": "By",
-        "italic": "Unique",
-        "line3": "WCD!",
-        "sub": "Cancer affects millions of lives, but early awareness, prevention, and actions can save lives. This is more than a walk, it’s a movement of love and solidarity with cancer survivors, caregivers, and advocates."
-      }
-    ],
-    "stats": [
-      {
-        "value": "100+",
-        "label": "Community Members"
-      },
-      {
-        "value": "7+",
-        "label": "Year Organization"
-      }
-    ],
-    "donateButtonText": "Donate Now",
-    "learnMoreButtonText": "Learn More"
+    "readMoreButtonText": "Read More"
   },
   "footer": {
     "quickLinksHeading": "Quick Links",
@@ -498,12 +503,18 @@
     },
     "causesHeading": "Our Causes",
     "causes": [
-      "Food Distribution",
+      "BVG prevention and Response",
       "Child Education",
       "Medical Support",
       "Poverty Reduction",
       "Clean Water",
-      "Emergency Relief"
+      "Emergency Response",
+      "Women peace and Security",
+      "Reproductive health right",
+      "Child Protection",
+      "Climate change",
+      "Cancer Awareness ",
+      "Reduce inequality"
     ],
     "contactHeading": "Contact Us",
     "workingHoursLabel": "Working Hours",
@@ -517,37 +528,32 @@
       "url": "https://emmanuelkm.netlify.app/"
     }
   },
-  "volunteersSection": {
-    "homeSectionLabel": "Our Team",
-    "headingPrefix": "Meet Our",
-    "headingItalic": "Volunteers",
-    "badgeText": "VOLUNTEER"
+  "newsletter": {
+    "headingPrefix": "Subscribe To Our",
+    "headingHighlight": "Newsletter",
+    "paragraph": "Stay updated with our latest projects, events, and impact stories from around the world.",
+    "placeholder": "Enter your email address",
+    "buttonText": "Subscribe Now",
+    "subscribedButtonText": "Subscribed!"
   },
-  "services": [
+  "blog": [
     {
-      "icon": "child",
-      "title": "Empower Women & Girls",
-      "desc": "We equip women and girls to lead, make informed decisions, and claim their rights through our leadership boothcamps, right educstion workshop, life skill training, and the feminist fronteir podcast."
+      "category": "Education",
+      "date": "Jan 15, 2026",
+      "title": "The Real Measure Of Your Wealth Is How Much You'd Be Worth If You Lost All Your Money",
+      "img": "/images/uploads/500018f1-6f50-40f9-ad5a-9e75b5cf0201.jpg"
     },
     {
-      "icon": "child",
-      "title": "Stomp Out Cancer Initiative",
-      "desc": "We sensitize the populace on cancer prevention and early detection through our community health outreaches, cancer education, screening linkages, teach self exams, family history drives, free screening and cancer walk."
+      "category": "Health",
+      "date": "Feb 02, 2026",
+      "title": "Thousands Of Candles Can Be Lit From A Single Candle And Life Will Never Become Shorter",
+      "img": "/images/uploads/img_1356.jpg"
     },
     {
-      "icon": "house",
-      "title": "Save Spaces and Access Project",
-      "desc": "We provide menstrual health education and pad distribution drives, save space hubs for counselling and skills training though pad a girl school outreaches and partner with clinics for sexual and reproductive health right referrals."
-    },
-    {
-      "icon": "house",
-      "title": "Widows and Orphans Dignity Iniative",
-      "desc": "We provide legal protect, ecomonic independence for widows and orphans through \"Know the law\" clinic for inheritance rights, widow corporatives for income generaiton, school support for orphans, and town meetings with traditional leaders."
-    },
-    {
-      "icon": "child",
-      "title": "SafeHer: End Gender-Based Violence",
-      "desc": "Prevent, respond to, and advocate against all forms of violence against women and girls though our holistic action such as referral pathways, Medical/legal/psychological services, emergency safe space partnerships, community sensitization on GBV laws, skills training, start up kit for survivors to rebuild financial independence, annual 16 days activism campaigns, GBV reporting to track trends and inform policy."
+      "category": "Community",
+      "date": "Mar 10, 2026",
+      "title": "No Act Of Kindness No Matter How Small Is Ever Wasted In Our World",
+      "img": "/images/uploads/img_1367.jpg"
     }
   ]
 }
