@@ -1,4 +1,94 @@
 {
+  "hero": {
+    "image": "/images/uploads/breast-cancer-awareness-c0e5d87682e0.webp",
+    "title": "About Us",
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "About Us"
+  },
+  "intro": {
+    "sectionLabel": "About Our Charity",
+    "statBadgeValue": "800+",
+    "statBadgeLabel": "Donations Made",
+    "buttonText": "More About Us",
+    "features": [
+      {
+        "icon": "fundraising",
+        "title": "Fundraising",
+        "desc": "We raise funds transparently, ensuring every naira goes directly to the families and communities who need it most."
+      },
+      {
+        "icon": "donation",
+        "title": "Donation Making",
+        "desc": "Our donation system is secure, efficient, and built around trust — with regular impact reports for every contributor."
+      },
+      {
+        "icon": "hand",
+        "title": "Volunteer Initiatives",
+        "desc": "We mobilise skilled volunteers from across Nigeria and beyond to deliver hands-on support in underserved communities."
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": "50+",
+      "label": "Community Reviews"
+    },
+    {
+      "value": "5+",
+      "label": "Years Of Experience"
+    },
+    {
+      "value": "20+",
+      "label": "Projects Delivered"
+    },
+    {
+      "value": "50+",
+      "label": "Team & Volunteers"
+    }
+  ],
+  "missionVisionValues": {
+    "sectionLabel": "Who We Are",
+    "headingLine1": "Our Mission, Vision",
+    "headingItalic": "Core Values",
+    "intro": "Three pillars that define who we are, what we are working towards, and the principles that guide every decision we make.",
+    "mission": {
+      "tag": "Our Purpose",
+      "title": "Mission",
+      "desc": "To promote and protect the rights of women and girls through advocacy, empowerment, mentoring, and leadership development, working to eliminate gender-based violence.",
+      "points": [
+        "Community-led development",
+        "Sustainable programmes",
+        "Inclusive outreach"
+      ]
+    },
+    "vision": {
+      "tag": "Our Future",
+      "title": "Vision",
+      "desc": "We envision a world where every woman and girl knows her worth, claims her rights, and lives free from injustice, discrimination, and inequality.",
+      "points": [
+        "Thriving communities",
+        "Generational impact",
+        "Dignified living for all"
+      ]
+    },
+    "values": {
+      "tag": "What We Stand For",
+      "title": "Values",
+      "desc": "\n\n\n\n\n\n\n",
+      "points": [
+        "Gender Equality",
+        "Gender Justice",
+        "Solidarity & Partnership",
+        "Advocacy",
+        "⁠Leadership & Mentorship",
+        "Empowerment",
+        "Non-Violence",
+        "Integrity",
+        "Excellence",
+        "Networking"
+      ]
+    }
+  },
   "touchingLives": {
     "sectionLabel": "Driven From Fundraisers",
     "successStoryButtonText": "Our Success Story",
@@ -89,29 +179,6 @@
       }
     ]
   },
-  "intro": {
-    "sectionLabel": "About Our Charity",
-    "statBadgeValue": "3,800+",
-    "statBadgeLabel": "Donations Made",
-    "buttonText": "More About Us",
-    "features": [
-      {
-        "icon": "fundraising",
-        "title": "Fundraising",
-        "desc": "We raise funds transparently, ensuring every naira goes directly to the families and communities who need it most."
-      },
-      {
-        "icon": "donation",
-        "title": "Donation Making",
-        "desc": "Our donation system is secure, efficient, and built around trust — with regular impact reports for every contributor."
-      },
-      {
-        "icon": "hand",
-        "title": "Volunteer Initiatives",
-        "desc": "We mobilise skilled volunteers from across Nigeria and beyond to deliver hands-on support in underserved communities."
-      }
-    ]
-  },
   "stateCoordinators": {
     "sectionLabel": "Our Team",
     "headingPrefix": "State",
@@ -128,18 +195,18 @@
         "youtube": ""
       },
       {
-        "name": "Coordinator 2",
-        "role": "Add Their State/Role",
-        "img": "https://placehold.co/500x600?text=Add+Photo",
+        "name": "Oloruntoba Tolulope Deborah",
+        "role": "FCT state coordinator",
+        "img": "/images/uploads/whatsapp-image-2026-12-21-at-3.50.23 am.jpeg",
         "facebook": "",
         "twitter": "",
         "instagram": "",
         "youtube": ""
       },
       {
-        "name": "Coordinator 3",
-        "role": "Add Their State/Role",
-        "img": "https://placehold.co/500x600?text=Add+Photo",
+        "name": "Okolo Blossom Ogochukwu",
+        "role": "Enugu state Chapter Coordinator.",
+        "img": "/images/uploads/whatsapp-image-2026-12-21-at-3.51.47 am.jpeg",
         "facebook": "",
         "twitter": "",
         "instagram": "",
@@ -155,76 +222,5 @@
         "youtube": ""
       }
     ]
-  },
-  "missionVisionValues": {
-    "sectionLabel": "Who We Are",
-    "headingLine1": "Our Mission, Vision",
-    "headingItalic": "Core Values",
-    "intro": "Three pillars that define who we are, what we are working towards, and the principles that guide every decision we make.",
-    "mission": {
-      "tag": "Our Purpose",
-      "title": "Mission",
-      "desc": "To promote and protect the rights of women and girls through advocacy, empowerment, mentoring, and leadership development, working to eliminate gender-based violence.",
-      "points": [
-        "Community-led development",
-        "Sustainable programmes",
-        "Inclusive outreach"
-      ]
-    },
-    "vision": {
-      "tag": "Our Future",
-      "title": "Vision",
-      "desc": "We envision a world where every woman and girl knows her worth, claims her rights, and lives free from injustice, discrimination, and inequality.",
-      "points": [
-        "Thriving communities",
-        "Generational impact",
-        "Dignified living for all"
-      ]
-    },
-    "values": {
-      "tag": "What We Stand For",
-      "title": "Values",
-      "desc": "\n\n\n\n\n\n\n",
-      "points": [
-        "Gender Equality",
-        "Gender Justice",
-        "Solidarity & Partnership",
-        "Advocacy",
-        "⁠Leadership & Mentorship",
-        "Empowerment",
-        "Non-Violence",
-        "Integrity",
-        "Excellence",
-        "Networking"
-      ]
-    }
-  },
-  "hero": {
-    "image": "/images/uploads/breast-cancer-awareness-c0e5d87682e0.webp",
-    "title": "About Us",
-    "breadcrumbHome": "Home",
-    "breadcrumbCurrent": "About Us"
-  },
-  "stats": [
-    {
-      "value": "100+",
-      "label": "Community Reviews"
-    },
-    {
-      "value": "100%",
-      "label": "Customer Satisfaction"
-    },
-    {
-      "value": "5+",
-      "label": "Years Of Experience"
-    },
-    {
-      "value": "20+",
-      "label": "Projects Delivered"
-    },
-    {
-      "value": "50+",
-      "label": "Team & Volunteers"
-    }
-  ]
+  }
 }
