@@ -13,8 +13,6 @@ import {
   SectionLabel,
   OutlineBtn,
   Newsletter,
-  StarIcon,
-  QuoteIcon,
 } from "@/components/shared"
 
 function Hero() {
@@ -390,71 +388,6 @@ function DonationForm() {
   )
 }
 
-function Testimonials() {
-  const [active, setActive] = useState(0)
-  const items = site.testimonials
-  const t = site.testimonialsSection
-  if (items.length === 0) return null
-
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
-          {/* Featured testimonial */}
-          <div className="lg:col-span-2">
-            <SectionLabel text={t.sectionLabel}/>
-            <h2 className="text-4xl font-black text-[var(--green-dark)] mb-8 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-              {t.headingPrefix} <span className="text-[var(--green-mid)] italic">{t.headingItalic}</span><br/>{t.headingSuffix}
-            </h2>
-
-            <div className="bg-[#F7F7F3] rounded-3xl p-7">
-              <QuoteIcon className="w-10 h-10 text-[var(--yellow)] mb-4"/>
-              <p className="text-gray-600 text-sm leading-relaxed italic mb-6">"{items[active].text}"</p>
-              <div className="flex items-center gap-3">
-                <img src={items[active].img} alt={items[active].name} className="w-12 h-12 rounded-full object-cover"/>
-                <div>
-                  <div className="font-bold text-[var(--green-dark)] text-sm">{items[active].name}</div>
-                  <div className="text-xs text-gray-400">{items[active].role}</div>
-                  <div className="flex gap-0.5 mt-1 text-[var(--yellow)]">
-                    {[...Array(items[active].stars)].map((_, i) => <StarIcon key={i} className="w-3 h-3"/> )}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex gap-2 mt-5">
-              {items.map((_, i) => (
-                <button key={i} aria-label={"Show testimonial " + (i + 1)} onClick={() => setActive(i)} className={`transition-all rounded-full ${i === active ? "w-8 h-3 bg-[var(--yellow)]" : "w-3 h-3 bg-gray-200 hover:bg-gray-300"}`}/>
-              ))}
-            </div>
-          </div>
-
-          {/* List */}
-          <div className="lg:col-span-3 grid grid-cols-1 gap-4">
-            {items.map((item, i) => (
-              <div
-                key={i}
-                onClick={() => setActive(i)}
-                className={`flex items-center gap-4 p-4 rounded-2xl cursor-pointer transition-all ${i === active ? "bg-[var(--green-mid)] shadow-lg" : "bg-[#F7F7F3] hover:bg-gray-100"}`}
-              >
-                <img src={item.img} alt={item.name} className="w-14 h-14 rounded-2xl object-cover flex-shrink-0"/>
-                <div className="flex-1 min-w-0">
-                  <div className={`font-bold text-sm ${i === active ? "text-white" : "text-[var(--green-dark)]"}`}>{item.name}</div>
-                  <div className={`text-xs mb-1 ${i === active ? "text-white/60" : "text-gray-400"}`}>{item.role}</div>
-                  <p className={`text-xs leading-relaxed line-clamp-2 ${i === active ? "text-white/70" : "text-gray-500"}`}>"{item.text}"</p>
-                </div>
-                <div className={`flex gap-0.5 flex-shrink-0 ${i === active ? "text-[var(--yellow)]" : "text-gray-300"}`}>
-                  {[...Array(5)].map((_, j) => <StarIcon key={j} className="w-3 h-3"/> )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Blog() {
   const bs = site.blogSection
   // Show featured posts first, then fill up to 3 with the latest others — every
@@ -509,7 +442,6 @@ export default function Home() {
       <Chapters />
       <GetInvolved />
       <DonationForm />
-      <Testimonials />
       <Blog />
       <Newsletter />
     </>

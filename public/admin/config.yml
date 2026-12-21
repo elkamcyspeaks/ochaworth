@@ -287,26 +287,6 @@ collections:
               - { label: "Heading — Suffix", name: "headingSuffix", widget: "string" }
               - { label: "Paragraph", name: "paragraph", widget: "text" }
 
-          - label: "Testimonials"
-            name: "testimonials"
-            widget: "list"
-            summary: "{{fields.name}} — {{fields.role}}"
-            fields:
-              - { label: "Name", name: "name", widget: "string" }
-              - { label: "Role", name: "role", widget: "string" }
-              - { label: "Star Rating (1-5)", name: "stars", widget: "number", value_type: "int", min: 1, max: 5 }
-              - { label: "Photo", name: "img", widget: "image" }
-              - { label: "Quote", name: "text", widget: "text" }
-
-          - label: "Testimonials Section — Homepage Text"
-            name: "testimonialsSection"
-            widget: "object"
-            fields:
-              - { label: "Small Section Label", name: "sectionLabel", widget: "string" }
-              - { label: "Heading — Prefix", name: "headingPrefix", widget: "string" }
-              - { label: "Heading — Italic Word", name: "headingItalic", widget: "string" }
-              - { label: "Heading — Suffix", name: "headingSuffix", widget: "string" }
-
           - label: "Upcoming Events"
             name: "events"
             widget: "list"

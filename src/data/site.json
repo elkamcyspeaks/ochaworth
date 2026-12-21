@@ -353,35 +353,6 @@
       "250"
     ]
   },
-  "testimonials": [
-    {
-      "name": "Yakubu Jame",
-      "role": "Donor",
-      "stars": 5,
-      "img": "/images/uploads/_-33-.jpeg",
-      "text": "This organization has transformed my perspective on giving. The transparency and genuine impact they create is unlike any other organization I have supported."
-    },
-    {
-      "name": "Mary James",
-      "role": "Volunteer",
-      "stars": 5,
-      "img": "/images/uploads/professional-photo-done-by-ai.jpeg",
-      "text": "Volunteering here was a life-changing experience. Every project is thoughtfully planned and the local impact is deeply meaningful and lasting."
-    },
-    {
-      "name": "Nan Mark",
-      "role": "Community Partner",
-      "stars": 5,
-      "img": "/images/uploads/inspiration-for-your-photoshoots.jpeg",
-      "text": "As a community partner, the support has been extraordinary. They listen, they adapt, and they deliver results that truly uplift our people."
-    }
-  ],
-  "testimonialsSection": {
-    "sectionLabel": "Testimonials",
-    "headingPrefix": "What Our",
-    "headingItalic": "Community",
-    "headingSuffix": "Is Saying!"
-  },
   "events": [
     {
       "month": "OCT",
