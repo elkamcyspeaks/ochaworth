@@ -253,30 +253,30 @@
   },
   "volunteers": [
     {
-      "name": "Sarah Johnson",
+      "name": "Ladi Pam",
       "role": "Community Lead",
-      "img": "https://images.unsplash.com/photo-1596422219551-adac8612092f?w=400&h=500&fit=crop&auto=format",
+      "img": "/images/uploads/ladi-pam.jpg",
       "facebook": "",
       "twitter": ""
     },
     {
-      "name": "Michael Chen",
+      "name": "Gyang Rwang",
       "role": "Medical Volunteer",
-      "img": "https://images.unsplash.com/photo-1547496613-4e19af6736dc?w=400&h=500&fit=crop&auto=format",
+      "img": "/images/uploads/gyang-rwang.jpg",
       "facebook": "",
       "twitter": ""
     },
     {
-      "name": "Amina Osei",
+      "name": "Rinret Dung",
       "role": "Education Coordinator",
-      "img": "https://images.unsplash.com/photo-1507427100689-2bf8574e32d4?w=400&h=500&fit=crop&auto=format",
+      "img": "/images/uploads/rinret-dung.jpg",
       "facebook": "",
       "twitter": ""
     },
     {
-      "name": "David Reyes",
+      "name": "Nankap Mafuyai",
       "role": "Field Operations",
-      "img": "https://images.unsplash.com/photo-1758599668209-783bd3691ec8?w=400&h=500&fit=crop&auto=format",
+      "img": "/images/uploads/nankap-mafuyai.jpg",
       "facebook": "",
       "twitter": ""
     }
