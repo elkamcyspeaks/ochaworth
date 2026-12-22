@@ -95,16 +95,7 @@
     "videoUrl": "https://www.youtube.com/embed/BT2Hh4Lgk3E",
     "yearsBadgeLabelLine1": "Years",
     "yearsBadgeLabelLine2": "Impact",
-    "progressBars": [
-      {
-        "label": "Service Care",
-        "pct": 82
-      },
-      {
-        "label": "Communities Rebuilt",
-        "pct": 67
-      }
-    ],
+    "progressBars": [],
     "yearsBadgeNumber": "5+"
   },
   "board": {
