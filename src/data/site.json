@@ -74,7 +74,7 @@
         "label": "Community Members"
       },
       {
-        "value": "7+",
+        "value": "5+",
         "label": "Year Organization"
       }
     ],
@@ -233,7 +233,7 @@
     "raisedLabel": "Raised:"
   },
   "community": {
-    "donorsCount": "15k+",
+    "donorsCount": "100+",
     "donorsLabel": "Happy Donors",
     "partners": [
       "UNICEF",
@@ -325,7 +325,7 @@
     ],
     "customAmountPlaceholder": "Custom amount",
     "paragraph": "Your generosity directly funds education, healthcare, and food relief for families in need.",
-    "donationsCount": "3.8k+",
+    "donationsCount": "100k+",
     "headingLine2Prefix": "One",
     "secureCaption": "Secure & encrypted donation",
     "sectionLabel": "Make A Donation",
@@ -344,7 +344,7 @@
     "totalRaisedLabel": "Total Funds Raised",
     "headingLine1": "Making A Difference,",
     "amountLabel": "Donation Amount",
-    "totalRaised": "₦2B+",
+    "totalRaised": "₦1M+",
     "presetAmounts": [
       "10",
       "25",
