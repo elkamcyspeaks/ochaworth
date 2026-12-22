@@ -199,7 +199,7 @@ function TouchingLives() {
 
             {/* Progress bars */}
             <div className="space-y-5">
-              {extra.progressBars.map(b => (
+              {(extra.progressBars as { label: string; pct: number }[]).map(b => (
                 <div key={b.label}>
                   <div className="flex justify-between text-sm font-semibold text-[var(--green-dark)] mb-2">
                     <span>{b.label}</span>
