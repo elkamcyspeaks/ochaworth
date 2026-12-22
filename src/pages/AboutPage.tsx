@@ -17,7 +17,7 @@ function AboutIntro() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         {/* Image collage */}
-        <div>
+        <div className="relative">
           <div className="grid grid-cols-2 gap-4">
             <img
               src={a.images.main}
@@ -36,6 +36,11 @@ function AboutIntro() {
                 className="rounded-2xl w-full h-36 object-cover"
               />
             </div>
+          </div>
+          {/* Circular stat badge */}
+          <div className="absolute -top-5 -right-5 w-28 h-28 bg-[var(--yellow)] rounded-full flex flex-col items-center justify-center shadow-xl border-4 border-white">
+            <div className="text-2xl font-black text-[var(--green-dark)] leading-none">{intro.statBadgeValue}</div>
+            <div className="text-[10px] font-bold text-[var(--green-dark)]/70 text-center leading-tight mt-0.5">{intro.statBadgeLabel}</div>
           </div>
         </div>
 
@@ -63,18 +68,11 @@ function AboutIntro() {
             ))}
           </div>
 
-          <div className="flex items-center gap-6 flex-wrap">
-            <Link to="/programs">
-              <YellowBtn className="flex items-center gap-2">
-                {intro.buttonText} <ArrowRight className="w-4 h-4"/>
-              </YellowBtn>
-            </Link>
-            {/* Circular stat badge */}
-            <div className="w-28 h-28 bg-[var(--yellow)] rounded-full flex flex-col items-center justify-center shadow-xl border-4 border-white flex-shrink-0">
-              <div className="text-2xl font-black text-[var(--green-dark)] leading-none">{intro.statBadgeValue}</div>
-              <div className="text-[10px] font-bold text-[var(--green-dark)]/70 text-center leading-tight mt-0.5">{intro.statBadgeLabel}</div>
-            </div>
-          </div>
+          <Link to="/programs">
+            <YellowBtn className="flex items-center gap-2">
+              {intro.buttonText} <ArrowRight className="w-4 h-4"/>
+            </YellowBtn>
+          </Link>
         </div>
       </div>
     </section>
