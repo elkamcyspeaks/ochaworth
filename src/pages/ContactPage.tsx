@@ -183,16 +183,16 @@ export default function ContactPage() {
               </div>
             </dl>
             <p className="experience-copy text-sm">
-              For volunteering or membership, you can also use our{" "}
-              <Link className="underline" to="/become-a-volunteer">
-                volunteer application
-              </Link>{" "}
-              or{" "}
-              <Link className="underline" to="/become-a-member">
-                membership enquiry
-              </Link>
-              .
+              For volunteering or membership, you can also use these:
             </p>
+            <div className="experience-actions mt-4">
+              <Link className="experience-button" to="/become-a-volunteer">
+                Volunteer application
+              </Link>
+              <Link className="experience-button" to="/become-a-member">
+                Membership enquiry
+              </Link>
+            </div>
           </div>
           <div className="experience-form-panel">
             <h2 className="text-2xl font-bold text-[var(--green-dark)] mb-3">
