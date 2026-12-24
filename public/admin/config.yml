@@ -1071,6 +1071,7 @@ collections:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Excerpt (short teaser shown on cards)", name: "excerpt", widget: "text" }
       - { label: "Cover Photo", name: "coverImage", widget: "image" }
+      - { label: "Cover Photo Caption (optional)", name: "coverCaption", widget: "string", required: false }
       - { label: "Category", name: "category", widget: "string", hint: "e.g. Education, Health, Community — used for the filter tabs on the blog page." }
       - { label: "Author", name: "author", widget: "string" }
       - { label: "Publish Date", name: "date", widget: "string", hint: 'Free text, e.g. "Jan 15, 2026" — used to sort posts, newest first.' }

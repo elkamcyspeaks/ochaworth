@@ -503,22 +503,22 @@
   },
   "blog": [
     {
-      "category": "Education",
-      "date": "Jan 15, 2026",
-      "title": "The Real Measure Of Your Wealth Is How Much You'd Be Worth If You Lost All Your Money",
-      "img": "/images/uploads/500018f1-6f50-40f9-ad5a-9e75b5cf0201.jpg"
-    },
-    {
       "category": "Health",
-      "date": "Feb 02, 2026",
-      "title": "Thousands Of Candles Can Be Lit From A Single Candle And Life Will Never Become Shorter",
-      "img": "/images/uploads/img_1356.jpg"
+      "date": "Nov 02, 2026",
+      "title": "Breast Cancer Awareness Month: A Month of Education, Screening and Support in Jos",
+      "img": "/images/uploads/breast-cancer-awareness-21ee943b7825.webp"
     },
     {
       "category": "Community",
-      "date": "Mar 10, 2026",
-      "title": "No Act Of Kindness No Matter How Small Is Ever Wasted In Our World",
-      "img": "/images/uploads/img_1367.jpg"
+      "date": "Jun 10, 2026",
+      "title": "Pad A Girl Child: 350 Sanitary Pads and Menstrual Health Education in Langtang North",
+      "img": "/images/uploads/img_1360.jpg"
+    },
+    {
+      "category": "Health",
+      "date": "Feb 04, 2026",
+      "title": "World Cancer Day Walk: United Against Cancer in Plateau State",
+      "img": "/images/uploads/img_1377.jpg"
     }
   ]
 }

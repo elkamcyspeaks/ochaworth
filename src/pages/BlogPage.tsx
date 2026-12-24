@@ -16,6 +16,7 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   coverImage: string;
+  coverCaption?: string;
   category: string;
   author: string;
   date: string;

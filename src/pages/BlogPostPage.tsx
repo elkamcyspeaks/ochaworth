@@ -60,6 +60,10 @@ export default function BlogPostPage() {
               <span>{dt.authorLabel}: <strong className="text-gray-600">{post.author}</strong></span>
             </div>
 
+            {post.coverCaption && (
+              <p className="text-xs text-gray-400 italic">{post.coverCaption}</p>
+            )}
+
             {paragraphs.map((para, i) => (
               <p key={i} className="text-gray-600 leading-relaxed text-[15px]">{para}</p>
             ))}
