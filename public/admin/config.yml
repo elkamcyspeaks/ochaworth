@@ -956,7 +956,7 @@ collections:
       - file: "src/data/legalPages.json"
         label: "Legal Pages"
         name: "legalPages"
-        hint: "Simple starting templates for your Privacy Policy, Terms of Service, and Cookie Policy pages, linked from the footer. These are general templates — have them reviewed by a qualified professional before relying on them as your organisation's official policies."
+        hint: "Privacy Policy, Terms of Service, and Cookie Policy pages, linked from the footer."
         fields:
           - label: "Privacy Policy"
             name: "privacyPolicy"

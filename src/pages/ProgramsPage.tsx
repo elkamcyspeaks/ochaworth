@@ -233,26 +233,30 @@ function ProgramDetail({ p, onBack, onOpen }: { p: Program; onBack: () => void; 
               <div className="space-y-4 text-gray-600 leading-relaxed text-[15px]">{p.description.split(/\n\s*\n/).map((paragraph,i)=><p key={i} className="whitespace-pre-line">{paragraph}</p>)}</div>
             </div>
 
-            <div>
-              <h3 className="text-xl font-black text-[var(--green-dark)] mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>{dt.objectivesHeading}</h3>
-              <ul className="space-y-3">
-                {p.objectives.map((obj, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-[var(--yellow)] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <CheckCircle className="w-3 h-3 text-[var(--green-dark)]"/>
-                    </div>
-                    <span className="text-gray-600 text-sm leading-relaxed">{obj}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {p.objectives.length > 0 && (
+              <div>
+                <h3 className="text-xl font-black text-[var(--green-dark)] mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>{dt.objectivesHeading}</h3>
+                <ul className="space-y-3">
+                  {p.objectives.map((obj, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <div className="w-6 h-6 rounded-full bg-[var(--yellow)] flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <CheckCircle className="w-3 h-3 text-[var(--green-dark)]"/>
+                      </div>
+                      <span className="text-gray-600 text-sm leading-relaxed">{obj}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-            <div className="bg-[#F7F7F3] rounded-2xl p-6">
-              <h3 className="text-xl font-black text-[var(--green-dark)] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-                {p.status === "completed" ? dt.impactHeadingCompleted : dt.impactHeadingOngoing}
-              </h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{p.impact}</p>
-            </div>
+            {p.impact && (
+              <div className="bg-[#F7F7F3] rounded-2xl p-6">
+                <h3 className="text-xl font-black text-[var(--green-dark)] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  {p.status === "completed" ? dt.impactHeadingCompleted : dt.impactHeadingOngoing}
+                </h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{p.impact}</p>
+              </div>
+            )}
 
             {p.galleryCollection && <Link className="experience-button" to={"/gallery?collection="+encodeURIComponent(p.galleryCollection)}>View the campaign photo collection <ArrowRight/></Link>}
             {p.images.length > 0 && (
