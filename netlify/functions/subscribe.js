@@ -74,7 +74,7 @@ export const handler = async (event) => {
 
   const apiKey = process.env.RESEND_API_KEY;
   const fromAddress = process.env.NEWSLETTER_FROM;
-  const siteUrl = (process.env.SITE_URL || "https://ochaworth.netlify.app").replace(/\/$/, "");
+  const siteUrl = (process.env.SITE_URL || "https://ochaworth.com").replace(/\/$/, "");
 
   if (!apiKey || !fromAddress) {
     console.error("Newsletter signup: missing RESEND_API_KEY or NEWSLETTER_FROM env var");
