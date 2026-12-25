@@ -1,12 +1,12 @@
 // Shared email "design system" for every confirmation email Ochaworth sends
 // (newsletter signup, contact form, become-a-member, become-a-volunteer).
 //
-// This is the one place that defines what these emails look like: a white
-// card on a soft cream background, a full-width dark green header with the
-// logo and a thin yellow accent line, a serif heading, a body text block, a
-// yellow "Visit Our Website" button, and a simple cream footer with the
-// organisation's contact details and social links — matching the live site's
-// own --green-dark/--green-mid/--yellow colors.
+// This is the one place that defines what these emails look like: a soft
+// cream background, a rounded white card with a yellow top accent bar, a dark
+// green hero block with the logo and a serif heading, a clean white body, a
+// yellow pill button, and a dark green footer with contact details and
+// outlined social buttons — matching the live site's own
+// --green-dark/--green-mid/--yellow colors.
 //
 // Written as an HTML table layout with inline styles on purpose — that's not
 // old-fashioned taste, it's what email clients (Outlook especially) actually
@@ -68,10 +68,14 @@ export function renderEmailShell({ heading, bodyHtml, ctaText = "Visit Our Websi
   const logoUrl = `${siteUrl}/images/uploads/logo-full-original.png`;
   const href = ctaHref || siteUrl;
 
-  const socialLinks = SOCIAL_LINKS.map(
+  const socialButtons = SOCIAL_LINKS.map(
     (s) => `
-                <a href="${s.href}" style="color: ${COLORS.greenMid}; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; text-decoration: none; padding: 0 8px;">${s.label}</a>`,
-  ).join(`<span style="color: #C9C2B4; font-size: 12px;">&bull;</span>`);
+                  <td style="padding: 0 4px 8px 4px;">
+                    <a href="${s.href}" style="display: inline-block; padding: 8px 18px; border: 1px solid #4A6B58; border-radius: 999px; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; letter-spacing: 0.2px; text-decoration: none;">
+                      ${s.label}
+                    </a>
+                  </td>`,
+  ).join("");
 
   return `
 <!doctype html>
@@ -85,27 +89,32 @@ export function renderEmailShell({ heading, bodyHtml, ctaText = "Visit Our Websi
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: ${COLORS.cream};">
       <tr>
         <td align="center" style="padding: 36px 16px;">
-          <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 600px; max-width: 100%; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid ${COLORS.line};">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 600px; max-width: 100%; background-color: #ffffff; border-radius: 22px; overflow: hidden; border: 1px solid ${COLORS.line};">
 
-            <!-- Header -->
+            <!-- Top accent bar -->
             <tr>
-              <td align="center" bgcolor="${COLORS.greenDark}" style="background-color: ${COLORS.greenDark}; padding: 30px 24px;">
-                <img src="${logoUrl}" alt="Ochaworth" width="180" style="display: block; max-width: 180px; height: auto; border: 0;"/>
-              </td>
+              <td bgcolor="${COLORS.yellow}" style="background-color: ${COLORS.yellow}; height: 6px; line-height: 6px; font-size: 6px;">&nbsp;</td>
             </tr>
 
-            <!-- Accent line -->
+            <!-- Hero: logo + heading on dark green -->
             <tr>
-              <td bgcolor="${COLORS.yellow}" style="background-color: ${COLORS.yellow}; height: 4px; line-height: 4px; font-size: 4px;">&nbsp;</td>
+              <td align="center" bgcolor="${COLORS.greenDark}" style="background-color: ${COLORS.greenDark}; padding: 40px 40px 38px 40px;">
+                <img src="${logoUrl}" alt="Ochaworth" width="170" style="display: block; max-width: 170px; height: auto; border: 0; margin: 0 auto 26px auto;"/>
+                <h1 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 30px; line-height: 1.28; font-weight: bold; color: #FFFFFF;">
+                  ${heading}
+                </h1>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 20px auto 0 auto;">
+                  <tr>
+                    <td bgcolor="${COLORS.yellow}" style="background-color: ${COLORS.yellow}; width: 48px; height: 3px; line-height: 3px; font-size: 3px;">&nbsp;</td>
+                  </tr>
+                </table>
+              </td>
             </tr>
 
             <!-- Body -->
             <tr>
-              <td style="padding: 40px 44px 24px 44px;">
-                <h1 style="margin: 0 0 18px 0; font-family: Georgia, 'Times New Roman', serif; font-size: 27px; line-height: 1.3; font-weight: bold; color: ${COLORS.greenDark};">
-                  ${heading}
-                </h1>
-                <div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.7; color: ${COLORS.text};">
+              <td style="padding: 40px 44px 8px 44px;">
+                <div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.75; color: ${COLORS.text};">
                   ${bodyHtml}
                 </div>
               </td>
@@ -113,11 +122,11 @@ export function renderEmailShell({ heading, bodyHtml, ctaText = "Visit Our Websi
 
             <!-- CTA button -->
             <tr>
-              <td align="left" style="padding: 8px 44px 40px 44px;">
-                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <td align="center" style="padding: 20px 44px 44px 44px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                   <tr>
                     <td align="center" bgcolor="${COLORS.yellow}" style="background-color: ${COLORS.yellow}; border-radius: 999px;">
-                      <a href="${href}" style="display: inline-block; padding: 14px 32px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; line-height: 1.4; color: ${COLORS.greenDark}; text-decoration: none; border-radius: 999px;">
+                      <a href="${href}" style="display: inline-block; padding: 15px 40px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; line-height: 1.4; letter-spacing: 0.3px; color: ${COLORS.greenDark}; text-decoration: none; border-radius: 999px;">
                         ${ctaText}
                       </a>
                     </td>
@@ -128,21 +137,31 @@ export function renderEmailShell({ heading, bodyHtml, ctaText = "Visit Our Websi
 
             <!-- Footer -->
             <tr>
-              <td bgcolor="${COLORS.cream}" style="background-color: ${COLORS.cream}; padding: 28px 44px; border-top: 1px solid ${COLORS.line};">
-                <p style="margin: 0 0 4px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; line-height: 1.6; color: ${COLORS.greenDark};">
-                  Ochaworth Leadership and Community Development Initiative
-                </p>
-                <p style="margin: 0 0 14px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.6; color: ${COLORS.textMuted};">
-                  ${CONTACT.address}
-                </p>
-                <p style="margin: 0 0 16px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.6; color: ${COLORS.textMuted};">
-                  <a href="mailto:${CONTACT.email}" style="color: ${COLORS.greenMid}; text-decoration: none;">${CONTACT.email}</a>
-                  <span style="color: #C9C2B4;">&nbsp;&bull;&nbsp;</span>
-                  <a href="${CONTACT.phoneHref}" style="color: ${COLORS.greenMid}; text-decoration: none;">${CONTACT.phone}</a>
-                </p>
-                <p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.6; color: ${COLORS.textMuted};">
-                  Follow us:${socialLinks}
-                </p>
+              <td bgcolor="${COLORS.greenDark}" style="background-color: ${COLORS.greenDark}; padding: 32px 40px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="center" style="padding-bottom: 20px;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
+                        <tr>${socialButtons}</tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="center" style="border-top: 1px solid #2C4A3A; padding-top: 20px;">
+                      <p style="margin: 0 0 4px 0; font-family: Georgia, 'Times New Roman', serif; font-size: 14px; font-weight: bold; line-height: 1.5; color: ${COLORS.yellow};">
+                        Ochaworth Leadership and Community Development Initiative
+                      </p>
+                      <p style="margin: 0 0 8px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.6; color: #A9BDB1;">
+                        ${CONTACT.address}
+                      </p>
+                      <p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.6; color: #A9BDB1;">
+                        <a href="mailto:${CONTACT.email}" style="color: #FFFFFF; text-decoration: none;">${CONTACT.email}</a>
+                        <span style="color: #4A6B58;">&nbsp;&bull;&nbsp;</span>
+                        <a href="${CONTACT.phoneHref}" style="color: #FFFFFF; text-decoration: none;">${CONTACT.phone}</a>
+                      </p>
+                    </td>
+                  </tr>
+                </table>
               </td>
             </tr>
 
