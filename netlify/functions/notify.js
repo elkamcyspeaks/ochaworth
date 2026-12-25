@@ -1,42 +1,56 @@
-// Confirmation emails for the Contact form, Become A Member form, and
-// Become A Volunteer form — sent via Resend (https://resend.com), same as
-// the newsletter signup confirmation in subscribe.js.
+// Emails for the Contact form, Become A Member form, and Become A Volunteer
+// form — sent via Resend (https://resend.com), same as the newsletter signup
+// confirmation in subscribe.js.
+//
+// Each submission sends two emails:
+//   1. A courtesy confirmation to the person who filled out the form.
+//   2. A branded team notification to the org inbox (ADMIN_EMAIL) with every
+//      submitted field, so the team can read the message and reply directly.
 //
 // The three React forms (see ContactPage.tsx, BecomeMemberPage.tsx,
 // BecomeVolunteerPage.tsx) call this AFTER their existing Netlify Forms
 // submission already succeeded — that submission is still what makes each
 // entry show up under Site configuration > Forms on Netlify, and is still
 // the one thing that has to succeed for the visitor to see "sent" on the
-// page. This function only sends a courtesy email to the person who filled
-// out the form, so they know it went through and roughly when to expect a
-// reply. If this email fails for any reason, it fails silently from the
+// page. If these emails fail for any reason, they fail silently from the
 // visitor's point of view — see the fire-and-forget fetch call in each page
 // component.
 //
 // Environment variables used (Site configuration > Environment variables):
 //
 //   RESEND_API_KEY       same key already used by subscribe.js.
-//   NOTIFICATIONS_FROM   (optional) the "from" address for these three
-//                         emails — falls back to NEWSLETTER_FROM if not set,
-//                         so nothing new has to be added in Netlify for this
-//                         to work. Set this separately only if you'd rather
-//                         these come from a different address, e.g.
-//                         "Ochaworth <hello@ochaworth.com>".
+//   NOTIFICATIONS_FROM   (optional) the "from" address for these emails —
+//                         falls back to NEWSLETTER_FROM if not set, so
+//                         nothing new has to be added in Netlify for this to
+//                         work.
+//   FORM_NOTIFICATION_EMAIL (optional) where team notifications go — falls
+//                         back to ochaworthlacdi@gmail.com.
 //   SITE_URL              same optional var as subscribe.js.
 //
-// Replies go to the org's real inbox (site's own Contact Info email),
-// not the "from" sending address, via Resend's reply_to — so if someone
-// hits "Reply" on their confirmation email, it lands somewhere a person
-// actually reads it.
-import { renderEmailShell, escapeHtml } from "./lib/email.js";
+// Replies to a visitor confirmation go to the org's real inbox via Resend's
+// reply_to. Replies to a team notification go straight to the sender's email.
+import { renderEmailShell, renderAdminEmail, escapeHtml } from "./lib/email.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REPLY_TO = "ochaworthlacdi@gmail.com";
+const ADMIN_EMAIL = process.env.FORM_NOTIFICATION_EMAIL || "ochaworthlacdi@gmail.com";
+const MAX_FIELD = 5000;
 
 const TEMPLATES = {
   contact: {
     subject: "We've received your message",
     heading: "Thanks for reaching out!",
+    adminName: "contact message",
+    adminHeading: "New contact message",
+    adminIntro: "A new message came in through the website contact form.",
+    fields: [
+      { key: "name", label: "Name" },
+      { key: "email", label: "Email" },
+      { key: "phone", label: "Phone" },
+      { key: "subject", label: "Subject" },
+      { key: "message", label: "Message" },
+      { key: "agreed", label: "Agreed to be contacted" },
+    ],
     bodyHtml: (name) => `
       <p style="margin: 0 0 16px 0;">
         Hi ${name},
@@ -53,6 +67,19 @@ const TEMPLATES = {
   "become-a-member": {
     subject: "Your membership application has been received",
     heading: "Welcome to the Ochaworth family!",
+    adminName: "membership application",
+    adminHeading: "New membership application",
+    adminIntro: "Someone applied to become a member through the website.",
+    fields: [
+      { key: "name", label: "Name" },
+      { key: "email", label: "Email" },
+      { key: "phone", label: "Phone" },
+      { key: "dob", label: "Date of birth" },
+      { key: "occupation", label: "Occupation" },
+      { key: "address", label: "Address" },
+      { key: "country", label: "Country" },
+      { key: "message", label: "Message" },
+    ],
     bodyHtml: (name) => `
       <p style="margin: 0 0 16px 0;">
         Hi ${name},
@@ -74,6 +101,19 @@ const TEMPLATES = {
   "become-a-volunteer": {
     subject: "Thanks for applying to volunteer",
     heading: "Thank you for stepping up!",
+    adminName: "volunteer application",
+    adminHeading: "New volunteer application",
+    adminIntro: "Someone applied to volunteer through the website.",
+    fields: [
+      { key: "name", label: "Name" },
+      { key: "email", label: "Email" },
+      { key: "phone", label: "Phone" },
+      { key: "dob", label: "Date of birth" },
+      { key: "occupation", label: "Occupation" },
+      { key: "address", label: "Address" },
+      { key: "country", label: "Country" },
+      { key: "message", label: "Message" },
+    ],
     bodyHtml: (name) => `
       <p style="margin: 0 0 16px 0;">
         Hi ${name},
@@ -90,6 +130,26 @@ const TEMPLATES = {
   },
 };
 
+function clean(value) {
+  return String(value ?? "").trim().slice(0, MAX_FIELD);
+}
+
+async function sendEmail(apiKey, payload) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    console.error("Resend API error:", res.status, data);
+  }
+  return res.ok;
+}
+
 export const handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
@@ -98,11 +158,13 @@ export const handler = async (event) => {
   let type = "";
   let email = "";
   let name = "";
+  let submission = {};
   try {
     const parsed = JSON.parse(event.body || "{}");
-    type = String(parsed.type || "").trim();
-    email = String(parsed.email || "").trim();
-    name = String(parsed.name || "").trim();
+    type = clean(parsed.type);
+    email = clean(parsed.email);
+    name = clean(parsed.name);
+    submission = parsed && typeof parsed === "object" ? parsed : {};
   } catch {
     return { statusCode: 400, body: JSON.stringify({ error: "Invalid request body" }) };
   }
@@ -125,37 +187,57 @@ export const handler = async (event) => {
   }
 
   const safeName = escapeHtml(name || "there");
-  const html = renderEmailShell({
+  const confirmationHtml = renderEmailShell({
     siteUrl,
     heading: template.heading,
     bodyHtml: template.bodyHtml(safeName),
   });
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        from: fromAddress,
-        to: [email],
-        reply_to: REPLY_TO,
-        subject: template.subject,
-        html,
-      }),
-    });
+  const rows = template.fields
+    .map((f) => ({ label: f.label, value: clean(submission[f.key]) }))
+    .filter((row) => row.value !== "");
+  if (!rows.some((row) => row.label === "Name") && name) {
+    rows.unshift({ label: "Name", value: name });
+  }
+  if (!rows.some((row) => row.label === "Email")) {
+    rows.splice(1, 0, { label: "Email", value: email });
+  }
 
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}));
-      console.error("Resend API error:", res.status, data);
-      return { statusCode: 502, body: JSON.stringify({ error: "Could not send confirmation email" }) };
-    }
+  const adminHtml = renderAdminEmail({
+    siteUrl,
+    heading: template.adminHeading,
+    intro: template.adminIntro,
+    rows,
+    replyToName: name || email,
+    replyToEmail: email,
+  });
 
-    return { statusCode: 200, body: JSON.stringify({ ok: true }) };
-  } catch (err) {
-    console.error("Error calling Resend:", err);
+  const senderLabel = name || email;
+  const [confirmationOk, adminOk] = await Promise.all([
+    sendEmail(apiKey, {
+      from: fromAddress,
+      to: [email],
+      reply_to: REPLY_TO,
+      subject: template.subject,
+      html: confirmationHtml,
+    }).catch((err) => {
+      console.error("Error sending confirmation email:", err);
+      return false;
+    }),
+    sendEmail(apiKey, {
+      from: fromAddress,
+      to: [ADMIN_EMAIL],
+      reply_to: email,
+      subject: `New ${template.adminName} from ${senderLabel}`,
+      html: adminHtml,
+    }).catch((err) => {
+      console.error("Error sending team notification:", err);
+      return false;
+    }),
+  ]);
+
+  if (!confirmationOk && !adminOk) {
     return { statusCode: 502, body: JSON.stringify({ error: "Could not send confirmation email" }) };
   }
+  return { statusCode: 200, body: JSON.stringify({ ok: true }) };
 };

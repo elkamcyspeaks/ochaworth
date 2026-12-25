@@ -58,6 +58,37 @@ export function escapeHtml(value) {
   })[ch]);
 }
 
+// Renders a website form submission as a branded team notification: same
+// shell as the visitor emails, with the submitted fields in a neat table and
+// a button to reply straight to the sender.
+export function renderAdminEmail({ siteUrl, heading, intro, rows, replyToName, replyToEmail }) {
+  const fieldsHtml = rows
+    .map(
+      (row) => `
+                <tr>
+                  <td style="padding: 12px 0; border-bottom: 1px solid ${COLORS.line}; vertical-align: top; width: 150px;">
+                    <span style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; color: ${COLORS.textMuted};">${escapeHtml(row.label)}</span>
+                  </td>
+                  <td style="padding: 12px 0; border-bottom: 1px solid ${COLORS.line}; vertical-align: top; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.6; color: ${COLORS.greenDark}; overflow-wrap: anywhere; white-space: pre-wrap;">${escapeHtml(row.value)}</td>
+                </tr>`,
+    )
+    .join("");
+
+  const bodyHtml = `
+      <p style="margin: 0 0 20px 0;">${escapeHtml(intro)}</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+        ${fieldsHtml}
+      </table>`;
+
+  return renderEmailShell({
+    siteUrl,
+    heading,
+    bodyHtml,
+    ctaText: replyToEmail ? `Reply to ${escapeHtml(replyToName || "sender")}` : "Open Website",
+    ctaHref: replyToEmail ? `mailto:${replyToEmail}` : siteUrl,
+  });
+}
+
 // heading: plain text, rendered as the big serif <h1>
 // bodyHtml: pre-built inner HTML for the body paragraphs (already escaped by
 //           the caller where needed) — lets each email have more than one

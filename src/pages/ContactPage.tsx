@@ -128,6 +128,10 @@ export default function ContactPage() {
             type: "contact",
             email: form.email,
             name: form.name,
+            phone: form.phone,
+            subject: form.subject,
+            message: form.message,
+            agreed: "yes",
           }),
         }).catch(() => {})
       setStatus("sent")

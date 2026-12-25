@@ -34,9 +34,10 @@
 // sent by notify.js (contact / become-a-member / become-a-volunteer) — that's
 // the one file to edit if the overall look ever needs to change. This file
 // only supplies the newsletter-specific wording.
-import { renderEmailShell } from "./lib/email.js";
+import { renderEmailShell, renderAdminEmail } from "./lib/email.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ADMIN_EMAIL = process.env.FORM_NOTIFICATION_EMAIL || "ochaworthlacdi@gmail.com";
 
 function buildEmailHtml(siteUrl) {
   return renderEmailShell({
@@ -75,36 +76,58 @@ export const handler = async (event) => {
   const apiKey = process.env.RESEND_API_KEY;
   const fromAddress = process.env.NEWSLETTER_FROM;
   const siteUrl = (process.env.SITE_URL || "https://ochaworth.com").replace(/\/$/, "");
+  const adminHtml = renderAdminEmail({
+    siteUrl,
+    heading: "New newsletter subscriber",
+    intro: "Someone just signed up for the Ochaworth newsletter on the website.",
+    rows: [{ label: "Email", value: email }],
+  });
 
   if (!apiKey || !fromAddress) {
     console.error("Newsletter signup: missing RESEND_API_KEY or NEWSLETTER_FROM env var");
     return { statusCode: 500, body: JSON.stringify({ error: "Newsletter signup is not configured yet" }) };
   }
 
-  try {
+  const send = async (payload) => {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({
-        from: fromAddress,
-        to: [email],
-        subject: "You're subscribed to the Ochaworth newsletter!",
-        html: buildEmailHtml(siteUrl),
-      }),
+      body: JSON.stringify(payload),
     });
-
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
       console.error("Resend API error:", res.status, data);
-      return { statusCode: 502, body: JSON.stringify({ error: "Could not send confirmation email" }) };
     }
+    return res.ok;
+  };
 
-    return { statusCode: 200, body: JSON.stringify({ ok: true }) };
-  } catch (err) {
-    console.error("Error calling Resend:", err);
+  const [confirmationOk, adminOk] = await Promise.all([
+    send({
+      from: fromAddress,
+      to: [email],
+      subject: "You're subscribed to the Ochaworth newsletter!",
+      html: buildEmailHtml(siteUrl),
+    }).catch((err) => {
+      console.error("Newsletter confirmation failed:", err);
+      return false;
+    }),
+    send({
+      from: fromAddress,
+      to: [ADMIN_EMAIL],
+      reply_to: email,
+      subject: `New newsletter subscriber: ${email}`,
+      html: adminHtml,
+    }).catch((err) => {
+      console.error("Newsletter team notification failed:", err);
+      return false;
+    }),
+  ]);
+
+  if (!confirmationOk && !adminOk) {
     return { statusCode: 502, body: JSON.stringify({ error: "Could not send confirmation email" }) };
   }
+  return { statusCode: 200, body: JSON.stringify({ ok: true }) };
 };

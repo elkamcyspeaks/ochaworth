@@ -105,7 +105,7 @@ function FormSection() {
       fetch("/.netlify/functions/notify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "become-a-volunteer", email: form.email, name: form.name }),
+        body: JSON.stringify({ type: "become-a-volunteer", ...form }),
       }).catch(err => console.error("Become A Volunteer confirmation email failed:", err));
       setStatus("sent");
       setForm({ name: "", email: "", phone: "", dob: "", occupation: "", address: "", country: "", message: "" });
