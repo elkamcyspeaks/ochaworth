@@ -30,6 +30,7 @@
 // Replies to a visitor confirmation go to the org's real inbox via Resend's
 // reply_to. Replies to a team notification go straight to the sender's email.
 import { renderEmailShell, renderAdminEmail, escapeHtml } from "./lib/email.js";
+import { allow, isAllowedOrigin, clientIp, tooManyRequests, IP_LIMIT, EMAIL_LIMIT, TEAM_ALERT_LIMIT } from "./lib/guard.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REPLY_TO = "ochaworthlacdi@gmail.com";
@@ -154,6 +155,11 @@ export const handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
+  if (!isAllowedOrigin(event)) {
+    return { statusCode: 403, body: JSON.stringify({ error: "Forbidden" }) };
+  }
+  const ip = clientIp(event);
+  if (!allow(`notify:ip:${ip}`, IP_LIMIT)) return tooManyRequests();
 
   let type = "";
   let email = "";
@@ -176,6 +182,7 @@ export const handler = async (event) => {
   if (!EMAIL_RE.test(email)) {
     return { statusCode: 400, body: JSON.stringify({ error: "A valid email is required" }) };
   }
+  if (!allow(`notify:email:${email.toLowerCase()}`, EMAIL_LIMIT)) return tooManyRequests();
 
   const apiKey = process.env.RESEND_API_KEY;
   const fromAddress = process.env.NOTIFICATIONS_FROM || process.env.NEWSLETTER_FROM;
@@ -224,16 +231,18 @@ export const handler = async (event) => {
       console.error("Error sending confirmation email:", err);
       return false;
     }),
-    sendEmail(apiKey, {
-      from: fromAddress,
-      to: [ADMIN_EMAIL],
-      reply_to: email,
-      subject: `New ${template.adminName} from ${senderLabel}`,
-      html: adminHtml,
-    }).catch((err) => {
-      console.error("Error sending team notification:", err);
-      return false;
-    }),
+    allow("team-alert:global", TEAM_ALERT_LIMIT)
+      ? sendEmail(apiKey, {
+          from: fromAddress,
+          to: [ADMIN_EMAIL],
+          reply_to: email,
+          subject: `New ${template.adminName} from ${senderLabel}`,
+          html: adminHtml,
+        }).catch((err) => {
+          console.error("Error sending team notification:", err);
+          return false;
+        })
+      : Promise.resolve(false),
   ]);
 
   if (!confirmationOk && !adminOk) {
